@@ -4,34 +4,44 @@ An end-to-end data analysis project that cleans, assesses and models the **Open 
 
 The project uses **Python (pandas)** for data understanding and cleaning, and **Power BI** for the analytical model and dashboard.
 
-> **Project status:** Data understanding and cleaning are well advanced and fully documented. Category, brand, completeness, timestamp and quantity fields have been assessed. Ingredient, label, packaging and country analysis, and the Power BI dashboard, are in progress.
+> **Project status:** Data understanding, cleaning and validation are complete and documented. The next stage is building Power BI dashboards and visualisations to answer the key business questions.
 
 ---
 
-## 1. Business Context
+## 1. Case Study Brief
 
-Lumina Botanics is preparing to launch a new line of eco-conscious, hypoallergenic facial moisturisers and cleansers across Europe and North America. Before committing R&D budget, the Head of Product Development & Sustainability wants to understand:
+| | |
+|---|---|
+| **Role** | Product & Market Data Analyst |
+| **Company** | Lumina Botanics, a fast-growing clean skincare and personal-care brand |
+| **Stakeholder** | Head of Product Development & Sustainability |
 
-- how competing brands formulate their products,
-- which sustainability labels they use,
-- and where gaps exist in the market.
+### Business context
 
-Commercial market-intelligence feeds are expensive, so the analysis uses Open Beauty Facts, a free crowdsourced database of over 80,000 cosmetic and personal-care products.
+Lumina Botanics is preparing to launch a new line of eco-conscious, hypoallergenic facial moisturisers and cleansers across Europe and North America. Before committing R&D budget, the leadership team wants to understand the current competitive landscape. In particular, they want to know how rival brands formulate their products, which sustainability labels they use, and where market gaps exist.
 
-## 2. Business Questions
+Because commercial market-intelligence feeds are expensive, the Product team asked for an analysis of the Open Beauty Facts dataset instead. It is a real-world, crowdsourced database of over 80,000 cosmetic and personal-care products.
 
-| # | Theme | Question | Key fields |
-|---|---|---|---|
-| 1 | Market saturation & category gaps | Which skincare and personal-care categories have the most products, and which niches look underserved? | `categories_en`, `categories_tags`, `main_category_en` |
-| 2 | Ingredient & allergen trends | Among facial skincare products, what are the most common base ingredients? How often do common irritants or controversial additives (parabens, sulfates, fragrance/parfum, silicones) appear across major brands? | `ingredients_text`, `ingredients_tags`, `brands_en` |
-| 3 | Sustainability & packaging claims | What share of products carry eco-friendly or ethical labels (organic, cruelty-free, vegan)? Which packaging materials dominate, and how does this vary by country? | `labels_tags`, `packaging_tags`, `countries_tags` |
-| 4 | Data completeness audit | Which attributes are most reliable, and how should missing data be handled when benchmarking competitors? | All fields, `completeness` |
+### Mission
+
+Clean, explore and extract actionable insights from the raw product catalogue to answer four core business questions for the upcoming product strategy meeting.
+
+## 2. Key Business Questions
+
+1. **Market Saturation & Category Gaps:** Which skincare and personal-care categories (`categories_tags`) have the highest volume of existing products, and which niches appear underserved?
+
+2. **Ingredient & Allergen Trends:** Among facial skincare products, what are the most common base ingredients (`ingredients_text`)? How frequently do common irritants or controversial additives (e.g. parabens, sulfates, fragrance/parfum, silicones) appear across major brands?
+
+3. **Sustainability & Packaging Claims:** What proportion of products carry eco-friendly or ethical certifications (`labels_tags`, such as organic, cruelty-free or vegan)? What are the dominant packaging materials (`packaging_tags`, e.g. plastic vs. glass or aluminium), and how does this vary by country (`countries_tags`)?
+
+4. **Data Completeness Audit:** Because this is crowdsourced data, many fields are incomplete. Which product attributes are most reliable, and how should the team account for missing data when benchmarking competitors?
 
 ## 3. Dataset
 
 | Attribute | Value |
 |---|---|
 | Source | [Open Beauty Facts](https://world.openbeautyfacts.org/data) (crowdsourced) |
+| Download | [en.openbeautyfacts.org.products.csv.gz](https://static.openbeautyfacts.org/data/en.openbeautyfacts.org.products.csv.gz) |
 | Raw file | `data/raw/open_beauty_facts.csv` |
 | Raw records | 81,669 |
 | Raw columns | 191 |
@@ -47,7 +57,7 @@ Open Beauty Facts shares its database structure with Open Food Facts, so it cont
 lumina_botanics_analysis/
 ├── README.md
 ├── Case Study Brief Clean Beauty Marke.txt   # Original business brief
-├── data/
+├── data/                                     # Not tracked in Git (see .gitignore)
 │   ├── raw/
 │   │   └── open_beauty_facts.csv             # Untouched source extract
 │   └── processed/
@@ -62,10 +72,7 @@ lumina_botanics_analysis/
 ├── documentation/
 │   ├── data_dictionary.md                    # Field definitions and classifications
 │   ├── data_quality_report.md                # Detailed data quality investigations
-│   ├── cleaning_log.md                       # Record of each cleaning operation
-│   ├── project_charter.md                    # (to be completed)
-│   ├── findings_and_insights.md              # (to be completed)
-│   └── limitations.md                        # (to be completed)
+│   └── cleaning_log.md                       # Record of each cleaning operation
 └── powerbi/
     └── Clean Beauty Market & Ingredient Intelligence.pbix
 ```
@@ -155,7 +162,7 @@ Every operation is recorded in [`cleaning_log.md`](documentation/cleaning_log.md
 
 ## 10. Reproducing the Analysis
 
-1. Download the Open Beauty Facts CSV export from <https://world.openbeautyfacts.org/data> and save it as `data/raw/open_beauty_facts.csv`.
+1. Download the Open Beauty Facts product export from <https://static.openbeautyfacts.org/data/en.openbeautyfacts.org.products.csv.gz>, extract the `.gz` archive, and save the extracted file as `data/raw/open_beauty_facts.csv`.
 2. Install the dependencies:
    ```bash
    pip install pandas numpy matplotlib jupyter
@@ -172,20 +179,10 @@ Every operation is recorded in [`cleaning_log.md`](documentation/cleaning_log.md
 | [Data Dictionary](documentation/data_dictionary.md) | Definitions, data types and Retain / Investigate / Exclude classifications for each field group, plus detailed field profiles |
 | [Data Quality Report](documentation/data_quality_report.md) | Investigations of record structure, missingness, completeness, brands, categories and quantities |
 | [Cleaning Log](documentation/cleaning_log.md) | Record of each cleaning operation, with its reason and result |
-| [Project Charter](documentation/project_charter.md) | *To be completed* |
-| [Findings & Insights](documentation/findings_and_insights.md) | *To be completed* |
-| [Limitations](documentation/limitations.md) | *To be completed* |
 
-## 12. Next Steps
+## 12. Next Step
 
-- [ ] Build an analytical category and subcategory hierarchy for reporting.
-- [ ] Refine product-name keyword matching with word boundaries and multilingual terms.
-- [ ] Parse `ingredients_text` and `ingredients_tags` and flag target ingredients (parabens, sulfates, fragrance/parfum, silicones).
-- [ ] Standardise `labels_tags` into sustainability and ethical claim groups.
-- [ ] Classify `packaging_tags` into material groups (plastic, glass, aluminium, paper/cardboard).
-- [ ] Analyse labels and packaging by country using `countries_tags`.
-- [ ] Complete the Power BI data model and dashboard.
-- [ ] Write up findings, limitations and recommendations for Lumina Botanics.
+Create dashboards and visualisations in Power BI to answer the key business questions, using the cleaned datasets in `data/processed/`.
 
 ## 13. Data Source & Licence
 
