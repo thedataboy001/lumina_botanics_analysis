@@ -1,0 +1,25 @@
+Case Study Brief: Clean Beauty Market & Ingredient Intelligence
+
+Role: Junior Product & Market Data Analyst
+Company: Lumina Botanics (A fast-growing clean skincare and personal care brand)
+Stakeholder: Head of Product Development & Sustainability
+
+1. Business Context
+
+Lumina Botanics is preparing to launch a new line of eco-conscious, hypoallergenic facial moisturisers and cleansers across Europe and North America. Before committing R&D budget, the leadership team wants to understand the current competitive landscape—specifically how rival brands formulate their products, what sustainability labels they use, and where market gaps exist.
+Because commercial market intelligence feeds are expensive, the Product team has asked you to analyse the Open Beauty Facts Dataset—a real-world, crowdsourced database containing over 80,000 cosmetic and personal care products.
+
+2. Your Mission
+
+Your goal is to clean, explore, and extract actionable insights from the raw product catalogue to answer four core business questions for our upcoming product strategy meeting.
+
+
+Key Business Questions
+
+1. Market Saturation & Category Gaps: Which skincare and personal care categories (categories_tags) have the highest volume of existing products, and which niches appear underserved?
+
+2. Ingredient & Allergen Trends: Among facial skincare products, what are the most common base ingredients (ingredients_text)? How frequently do common irritants or controversial additives (e.g., parabens, sulfates, fragrance/parfum, silicones) appear across major brands?
+
+3. Sustainability & Packaging Claims: What proportion of products carry eco-friendly or ethical certifications (labels_tags, such as organic, cruelty-free, or vegan)? What are the dominant packaging materials (packaging_tags, e.g., plastic vs. glass or aluminium), and how does this vary by country (countries_tags)?
+
+4. Data Completeness Audit: Because this is crowdsourced data, many fields are incomplete. Which product attributes are most reliable, and how should our team account for missing data when benchmarking competitors?
